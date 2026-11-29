@@ -26,7 +26,7 @@ The list itself isn't here on purpose: a top you've already read in the README i
 - **A typewriter intro** and a fake "library loading" bar: all ten covers light up one by one in their tier colors. Any of them can be clicked.
 - **Three tiers**, emerald, diamond and gold. A card opens a preview in its tier's color: a review (a bit less serious than it should be), pros, cons, a one-line verdict and a Steam link.
 - **A newsletter** that thanks you and sends nothing. There's no backend, it's a course project.
-- **Ten easter eggs** in a thin line-art ornament around the first screen, drawn in the manner of [ТЯГА](https://github.com/nadludyna/tyaga)'s sky and water. One per game on the list; if you've played it, you'll know it. Hover one and it lights up in its tier's color with a quote as the hint. Click it and it opens that game's review. I'm not listing them here.
+- **A thin line-art ornament** around the first screen, drawn in the manner of [ТЯГА](https://github.com/nadludyna/tyaga)'s sky and water, with gamer humor on the dark side: an HP bar with the last heart empty, bats and a moon up top; along the ground, a skeleton that waited too long with a gamepad in its hands, a blade of grass kept under glass in a museum, a mimic and a grave that says GG.
 - **A runaway cat** in the corner. It jumps somewhere else the moment your cursor touches it. Try to catch it.
 
 ---

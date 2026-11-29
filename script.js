@@ -279,18 +279,6 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
 
-        // =====================================================
-        // 4b. EASTER EGGI W ORNAMENCIE
-        // Każdy rysunek to jedna gra z listy: dostaje kolor jej poziomu (z karty,
-        // więc przeniesienie gry do innego poziomu niczego tu nie psuje) i otwiera jej podgląd.
-        // =====================================================
-        document.querySelectorAll('.egg').forEach(egg => {
-            const card = document.querySelector(`.game-card[data-game="${egg.dataset.game}"]`);
-            if (!card) return;
-            egg.dataset.tier = ['emerald', 'diamond', 'gold'].find(t => card.classList.contains(t)) || 'emerald';
-            egg.addEventListener('click', () => openGame(egg.dataset.game, card));
-        });
-
         // Link do Steam w modalu dostaje adres dopiero po otwarciu gry,
         // więc powiadomienie podpinamy bezpośrednio pod ten przycisk
         steamEl.addEventListener('click', () => {
@@ -362,29 +350,20 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
-    // Górne easter eggi leżą w pustym miejscu nad profilem. Gdy go brakuje (niski ekran),
-    // schodzą na ziemię, po dwa na stronę: nie znikają i nie wchodzą na awatar.
+    // Górny pas ornamentu leży w pustym miejscu nad profilem; gdy go brakuje (niski ekran), chowa się,
+    // żeby nie wchodzić na awatar
     const hero = document.querySelector('.steam-hero');
     const ornTop = document.querySelector('.orn-top');
-    const sides = document.querySelectorAll('.orn-side');
     const heroContent = document.querySelector('.hero-content');
-    if (hero && ornTop && sides.length === 2 && heroContent) {
-        const topEggs = [...ornTop.children];
-        const placeEggs = () => {
+    if (hero && ornTop && heroContent) {
+        const placeOrnament = () => {
             ornTop.hidden = false;
-            topEggs.forEach(e => ornTop.appendChild(e));
-            hero.classList.remove('orn-low');
             const free = heroContent.getBoundingClientRect().top - hero.getBoundingClientRect().top;
-            if (free < ornTop.offsetTop + ornTop.offsetHeight + 6) {
-                topEggs.slice(0, 2).forEach(e => sides[0].appendChild(e));
-                topEggs.slice(2).forEach(e => sides[1].prepend(e));
-                ornTop.hidden = true;
-                hero.classList.add('orn-low');
-            }
+            ornTop.hidden = free < ornTop.offsetTop + ornTop.offsetHeight + 6;
         };
-        placeEggs();
-        window.addEventListener('resize', placeEggs);
-        if (document.fonts) document.fonts.ready.then(placeEggs);
+        placeOrnament();
+        window.addEventListener('resize', placeOrnament);
+        if (document.fonts) document.fonts.ready.then(placeOrnament);
     }
 
     // Scroll-down button -> smooth scroll to the first tier section
