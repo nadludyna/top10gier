@@ -305,6 +305,14 @@ body {
     .orn-gap { width: 64px; }
 }
 
+/* Drobne żarty w tej samej kresce, każdy w innym miejscu i nie więcej:
+   pająk pod pierwszym poziomem, ręka spod ziemi nad stopką, skrzynka w pajęczynie przy newsletterze */
+.orn-bit { position: absolute; display: block; width: auto; color: var(--accent); pointer-events: none; overflow: visible; }
+.orn-spider { top: 100%; left: 16%; height: 34px; }
+.orn-hand { bottom: 100%; left: 21%; height: 40px; margin-bottom: -1px; }
+.orn-mailbox { left: 100%; bottom: 0; margin-left: 16px; height: 40px; opacity: 0.8; }
+footer, .footer-newsletter { position: relative; }
+
 /* =========================================================
    4. SEKCJE POZIOMÓW (Tier Sections)
    ========================================================= */
