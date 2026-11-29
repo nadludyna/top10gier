@@ -260,6 +260,59 @@ body {
     .loadout-status { font-size: 0.72rem; letter-spacing: 1px; }
 }
 
+/* Ornament w manierze ТЯГА: cienkie linie, cicho, bez ruchu, sama dekoracja (bez kliknięć).
+   Gamerski czarny humor: HUD z życiem, nietoperze i księżyc na górze; na dole szkielet z padem,
+   trawa w muzeum, mimik i nagrobek "GG". Rysunki są w index.html, kolor to akcent strony. */
+.steam-hero {
+    isolation: isolate;
+    --orn-ground: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='44' viewBox='0 0 132 44'%3E %3Cg fill='none' stroke='%2300ff88' stroke-linecap='square' stroke-linejoin='miter' stroke-width='1.5'%3E %3Cpath d='M0 30h132' stroke-opacity='.32'/%3E %3Cpath d='M20 30v3h14v3h24v-3h14v-3' stroke-opacity='.16'/%3E %3Cpath d='M90 35h22M4 39h12M64 40h20M118 40h8' stroke-opacity='.08'/%3E %3C/g%3E%3C/svg%3E");
+}
+.orn { position: absolute; z-index: 0; pointer-events: none; color: var(--accent); }
+.orn[hidden] { display: none; }
+.orn svg { display: block; height: 100%; width: auto; overflow: visible; }
+
+/* górny pas: w pustym miejscu nad awatarem */
+.orn-top {
+    top: 16px; left: 50%; transform: translateX(-50%);
+    width: min(820px, calc(100% - 40px));
+}
+.orn-top svg { width: 100%; height: auto; }
+
+/* ziemia: na samym dole; powierzchnia leży 14px nad dolną krawędzią, na niej stoją rysunki */
+.orn-ground {
+    left: 0; right: 0; bottom: 0; height: 44px;
+    display: flex; align-items: flex-end;
+}
+.orn-ground::before {
+    content: ""; position: absolute; inset: 0; z-index: -1;
+    background: var(--orn-ground) left -20px bottom 0 / 132px 44px repeat-x;
+    -webkit-mask: linear-gradient(90deg, transparent 4px, #000 28px, #000 calc(100% - 28px), transparent calc(100% - 4px));
+            mask: linear-gradient(90deg, transparent 4px, #000 28px, #000 calc(100% - 28px), transparent calc(100% - 4px));
+}
+.orn-side { flex: 1; display: flex; align-items: flex-end; padding-bottom: 14px; }
+/* Bez symetrii: szkielet z trawą stoją razem, mimik zaraz za strzałką, grób gdzieś w polu
+   (stary, więc lekko przekrzywiony), a dalej w prawo pusto. Marginesy w % szerokości połówki. */
+.orn-skeleton { margin-left: 4%; }
+.orn-grass    { margin-left: 3%; }
+.orn-mimic    { margin-left: 9%; }
+.orn-grave    { margin-left: 27%; transform: rotate(-5deg); transform-origin: 50% 100%; }
+.orn-gap { flex: none; width: 120px; }
+.orn-ground .orn-item { height: 36px; }
+
+/* Telefon: mniejsze rysunki, węższa przerwa na strzałkę */
+@media (max-width: 600px) {
+    .orn-ground .orn-item { height: 26px; }
+    .orn-gap { width: 64px; }
+}
+
+/* Drobne żarty w tej samej kresce, każdy w innym miejscu i nie więcej:
+   pająk pod pierwszym poziomem, ręka spod ziemi nad stopką, skrzynka w pajęczynie przy newsletterze */
+.orn-bit { position: absolute; display: block; width: auto; color: var(--accent); pointer-events: none; overflow: visible; }
+.orn-spider { top: 100%; left: 16%; height: 34px; }
+.orn-hand { bottom: 100%; left: 21%; height: 40px; margin-bottom: -1px; }
+.orn-mailbox { left: 100%; bottom: 0; margin-left: 16px; height: 40px; opacity: 0.8; }
+footer, .footer-newsletter { position: relative; }
+
 /* =========================================================
    4. SEKCJE POZIOMÓW (Tier Sections)
    ========================================================= */

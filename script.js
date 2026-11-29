@@ -350,6 +350,22 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     }
 
+    // Górny pas ornamentu leży w pustym miejscu nad profilem; gdy go brakuje (niski ekran), chowa się,
+    // żeby nie wchodzić na awatar
+    const hero = document.querySelector('.steam-hero');
+    const ornTop = document.querySelector('.orn-top');
+    const heroContent = document.querySelector('.hero-content');
+    if (hero && ornTop && heroContent) {
+        const placeOrnament = () => {
+            ornTop.hidden = false;
+            const free = heroContent.getBoundingClientRect().top - hero.getBoundingClientRect().top;
+            ornTop.hidden = free < ornTop.offsetTop + ornTop.offsetHeight + 6;
+        };
+        placeOrnament();
+        window.addEventListener('resize', placeOrnament);
+        if (document.fonts) document.fonts.ready.then(placeOrnament);
+    }
+
     // Scroll-down button -> smooth scroll to the first tier section
     const scrollBtn = document.querySelector('.scroll-down');
     if (scrollBtn) {
