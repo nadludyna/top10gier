@@ -1,68 +1,70 @@
-# TOP 10 GIER — Hall of Fame 🏆
+<p align="center">
+  <img src="grafika/samodzielna_grafika/based_logo.png" width="112" alt="">
+</p>
 
-A university project for the Web Technologies course (*Technologie Webowe*).
+<h1 align="center">TOP 10 GIER</h1>
 
-👉 **[nadludyna.github.io/top10gier](https://nadludyna.github.io/top10gier/)**
+<p align="center">
+  <b>My ten favorite games, sorted into tiers. Reviews entirely IMHO.</b><br>
+  <img src="https://img.shields.io/badge/HTML-101510?style=flat-square" alt="HTML" />
+  <img src="https://img.shields.io/badge/CSS-101510?style=flat-square" alt="CSS" />
+  <img src="https://img.shields.io/badge/VANILLA_JS-101510?style=flat-square" alt="Vanilla JS" />
+  <img src="https://img.shields.io/badge/SITE_IN_POLISH-101510?style=flat-square" alt="The site is in Polish" />
+</p>
 
-My personal ranking of the ten best games ever. The code was largely written by AI, but the list and the reviews are 100% my own opinion, and I'll defend it to the end.
+A one-page site I made for the Web Technologies course (*Technologie Webowe*) at university.
 
-The site itself is in **Polish**, since it was made for a Polish university course.
+> *Rzeczywistość ma kiepską fabułę, straszny grind i jest pay-to-win. Dlatego wybrałem inną drogę.*<br>
+> Reality has a bad plot, a terrible grind, and it's pay-to-win. So I chose another way.
 
-> *Rzeczywistość ma kiepską fabułę, straszny grind i jest pay-to-win. Dlatego wybrałem inną drogę.*
-> (Reality has a bad plot, a terrible grind, and it's pay-to-win. So I chose another way.)
+The list itself isn't here on purpose: a top you've already read in the README is no fun, so go open the site. If you know my taste in games (atmospheric worlds, horror and odd indie stuff), you can probably guess half of it.
 
-## The ranking
+---
 
-| Tier | Games |
-|------|-------|
-| Emerald 🟢 | F.E.A.R., Dark Souls: Remastered |
-| Diamond 💎 | SOMA, Neon White, Hades, Metro Exodus |
-| Gold 🟡 | Silent Hill 2, Darkwood, Fallout: New Vegas, Half-Life |
+### // What's on the page
 
-Click a game card to open a preview with a review (a bit less serious than it should be), pros, cons, a one-line verdict and a Steam link. Each preview takes on the color of its tier.
+- **A typewriter intro** and a fake "library loading" bar: all ten covers light up one by one in their tier colors. Any of them can be clicked.
+- **Three tiers**, emerald, diamond and gold. A card opens a preview in its tier's color: a review (a bit less serious than it should be), pros, cons, a one-line verdict and a Steam link.
+- **A newsletter** that thanks you and sends nothing. There's no backend, it's a course project.
+- **A runaway cat** in the corner. It jumps somewhere else the moment your cursor touches it. Try to catch it.
 
-## What's on the page
+---
 
-- ⌨️ A typewriter intro
-- 📚 A fake "library loading" bar on the first screen: covers of all 10 games light up one by one in their tier colors, and you can click any of them to open its preview (with `prefers-reduced-motion` it just shows everything at once)
-- 🃏 Game cards that open a preview window (close it with ×, a click outside, or Esc; focus goes back to where you were)
-- 📧 A newsletter form that says thanks but doesn't actually save or send anything — there's no backend, it's a course project
-- ⬆️ A back-to-top button and a header that hides while you scroll down
-- 🎨 A hand-made logo in `grafika/samodzielna_grafika/`
-- 🐈 Schrödinger's cat in the bottom-left corner — try to catch it
+### // Under the hood
 
-## Tech
+No frameworks, no build step, no `node_modules`: plain HTML, CSS and vanilla JavaScript. The only thing from outside is the Rajdhani font from Google Fonts. To run it, open `index.html` in a browser.
 
-No frameworks, no build step, no `node_modules` — just HTML, CSS and vanilla JavaScript. The only external thing is the Rajdhani font from Google Fonts.
+| | |
+|---|---|
+| `index.html` | the whole page: header, tiers with cards, the preview window |
+| `style.css` | all the styles |
+| `script.js` | the game data (the `GAMES` object) and all the logic |
+| `grafika/glowna/` | avatar and tier icons |
+| `grafika/karteczki/` | pictures on the cards |
+| `grafika/gry/` | artwork in the preview |
+| `grafika/ikona/`, `favicon.ico` | favicon and touch icons |
+| `grafika/samodzielna_grafika/` | the hand-made logo |
 
-```
-index.html     — the whole page (one-page site)
-style.css      — styles
-script.js      — game data (the GAMES object) and all the logic
-favicon.ico    — favicon
-grafika/
-  glowna/               — avatar and tier icons
-  karteczki/            — images on the game cards
-  gry/                  — artwork shown in the game preview
-  ikona/                — favicon and touch icons
-  samodzielna_grafika/  — logo
-```
+To change the ranking, edit the `GAMES` object in `script.js` (reviews, pros and cons, Steam links) and the cards in `index.html` (which tier a game sits in).
 
-To run it, just open `index.html` in a browser. The live version is hosted on GitHub Pages.
+---
 
-To change the ranking, edit the `GAMES` object in `script.js` (text, pros/cons, Steam link) and the cards in `index.html` (which tier a game sits in).
+### // How it was made
 
-## How it was made
+Gemini generated the first version: I directed it and picked the games. Then came manual fixes (January–February 2026), a cleanup by the Mistral Vibe agent (September 2026) and a polish with Claude (autumn 2026).
 
-- **The start** — the site was generated by Gemini; I directed it and picked the games.
-- **January–February 2026** — manual fixes: Polish tier names, card and newsletter scaling on phones, the scroll-down arrow.
-- **September 2026** — cleanup by the Mistral Vibe agent: separate game subpages turned into one preview window, a fixed Steam link, my real name removed.
-- **Autumn 2026** — polish with Claude: the first screen fits the window so the scroll arrow is always visible, the cat came back, dead links and unused code removed, the game preview redesigned to fit any screen without scrollbars and to show the whole artwork, and a favicon added.
+So the code is mostly AI's. The list and the reviews are 100% mine, and I'll defend them to the end. A pure artifact of the vibe-coding era.
 
-A pure artifact of the vibe-coding era.
+---
 
-## Author
+### // The name
 
-**nadludyna** — [Steam](https://steamcommunity.com/id/nadludyna/)
+**TOP 10 GIER** is Polish for *top 10 games*: *gier* is the form *gra* ("game") takes after numbers from five up. The site's nav calls the page **Hall of Fame**, because that's what it is.
 
-© 2026 Course project. Generated with vibes, merged with heart.
+---
+
+<p align="center">
+  <b>nadludyna</b> &nbsp;
+  <a href="https://steamcommunity.com/id/nadludyna/"><img src="https://img.shields.io/badge/STEAM-101510?style=flat-square&logo=steam&logoColor=9FE870" alt="Steam" align="absmiddle" /></a><br>
+  <sub>© 2026 Course project. Generated with vibes, merged with heart.</sub>
+</p>
