@@ -140,9 +140,9 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     // =========================================================
-    // 1. KOT SCHRÖDINGERA (Easter Egg)
+    // 1. UCIEKAJĄCY KOT (Easter Egg)
     // =========================================================
-    const cat = document.getElementById('quantum-cat');
+    const cat = document.getElementById('runaway-cat');
     if (cat) {
         const teleportCat = () => {
             const x = Math.random() * (window.innerWidth - 100);

@@ -528,12 +528,12 @@ footer p { text-align: center; font-size: 1.1rem; }
 #back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
 #back-to-top:hover { transform: scale(1.1); box-shadow: 0 0 30px var(--accent); }
 
-#quantum-cat { 
+#runaway-cat { 
     position: fixed; bottom: 30px; left: 30px; font-size: 30px; cursor: pointer; 
     z-index: 2000; transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
     user-select: none; filter: drop-shadow(0 0 10px var(--accent)); outline: none;
 }
-#quantum-cat:active { transform: scale(0.8); }
+#runaway-cat:active { transform: scale(0.8); }
 
 /* =========================================================
    8. RESPANSYWNOŚĆ (RWD - Mobile & Tablet)
