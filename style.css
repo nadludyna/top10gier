@@ -289,7 +289,13 @@ body {
     -webkit-mask: linear-gradient(90deg, transparent 4px, #000 28px, #000 calc(100% - 28px), transparent calc(100% - 4px));
             mask: linear-gradient(90deg, transparent 4px, #000 28px, #000 calc(100% - 28px), transparent calc(100% - 4px));
 }
-.orn-side { flex: 1; display: flex; justify-content: space-evenly; align-items: flex-end; padding-bottom: 14px; }
+.orn-side { flex: 1; display: flex; align-items: flex-end; padding-bottom: 14px; }
+/* Bez symetrii: szkielet z trawą stoją razem, mimik zaraz za strzałką, grób gdzieś w polu
+   (stary, więc lekko przekrzywiony), a dalej w prawo pusto. Marginesy w % szerokości połówki. */
+.orn-skeleton { margin-left: 4%; }
+.orn-grass    { margin-left: 3%; }
+.orn-mimic    { margin-left: 9%; }
+.orn-grave    { margin-left: 27%; transform: rotate(-5deg); transform-origin: 50% 100%; }
 .orn-gap { flex: none; width: 120px; }
 .orn-ground .orn-item { height: 36px; }
 
