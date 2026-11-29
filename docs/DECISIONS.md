@@ -12,9 +12,8 @@ A couple of lines per decision: what was chosen, why, what was dropped.
 
 ## 2026-11-29 — The ornament
 
-- **A line-art scene in ТЯГА's manner, but a game world instead of fishing:** game things over the profile (gamepad, pixel hearts with the last one empty, a gem like the tier icons, a crosshair, a Hall of Fame trophy, sparkles between them), pixel ground (stepped surface, faint "bricks") at the first screen's bottom with a campfire, coins, a slime and a checkpoint flag. It answers ТЯГА's sky and water without copying its fish.
-- **Green, the site's `#00ff88`, not the tier colors:** the first screen is the accent's territory, the tiers keep theirs. Low opacity, thin strokes, no animation: it's a frame, not a show.
-- **Inline SVG in CSS variables** (`--orn-sky`, `--orn-ground`) on `.steam-hero`'s `::before`/`::after`, under the content (`isolation: isolate` + `z-index: -1`). No new files, no JS. Dropped: placing the sky by JS like ТЯГА does (here the empty space over the avatar is always there).
-- **The top band is the site's own things, not a sky.** A first try copied ТЯГА's clouds and moon; the manner is what's borrowed, the objects come from this site. Dropped: clouds, moon, shooting star.
-- **The top band hides only below 700 px of height,** where the profile has no free space above it. A first try hid it on phones and laptops too: there was room there.
-
+- **Ten easter eggs, one per game on the list, not decoration for its own sake.** Things in the air over the profile (SOMA's coin toss, Hades' pomegranate, a Neon White card, Silent Hill 2's red save square in the fog), and pixel ground at the bottom of the first screen (a Dark Souls bonfire, the Half-Life crowbar, Darkwood's trees with eyes | the Aurora from Metro, a Fallout mushroom cloud on the horizon, Alma at the very edge). Dropped along the way: clouds, a moon, a gamepad, hearts, coins and a slime. They were filler copied from ТЯГА's sky or generic "gaming" icons that said nothing about this list.
+- **ТЯГА gives the manner, the site gives the objects.** Thin `#00ff88` lines, low opacity, nothing moves until you touch it.
+- **Hidden navigation:** a hover lights an egg up in its tier color (read from its card, so moving a game to another tier needs no change here) and lifts it a little. The hint is a quote, not the title. A click opens the review. The SH2 square turns red, not gold, because that's what it is. For screen readers the eggs are `aria-hidden`: the same games are right below as cards.
+- **Inline SVG in `index.html`,** not CSS backgrounds: a background can't take a hover, a click or a tooltip.
+- **When there's no room over the profile** (a laptop window about 650 px tall, small phones), `script.js` moves the four top eggs down onto the ground. They don't disappear and they don't sit on the avatar. Dropped: hiding them by a media query, which lost four games on the most common laptop screen.
