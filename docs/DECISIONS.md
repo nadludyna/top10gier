@@ -19,3 +19,12 @@ A couple of lines per decision: what was chosen, why, what was dropped.
 - **Three more jokes around the page, no more, each with a reason and far from the others:** a spider on a thread under the first tier; a skeletal hand coming out of the ground over the footer, reaching for the list (game number eleven still trying to get in); a mailbox in cobwebs next to the newsletter, which really sends nothing. More would look like the page has acne. The hand moved left, away from the mailbox, so the footer doesn't get a cluster.
 - **Inline SVG in `index.html`,** so the ground scene can stand on both sides of the scroll button at any width.
 - **The top band hides when there's no room over the profile** (`script.js` measures it; a laptop window about 650 px tall, for example), so it never sits on the avatar. The ground stays always.
+
+## 2026-12-02 — The cat, the arrows
+
+- **The scroll-down arrow hangs halfway between the "library ready" line and the ground,** not on the ground itself. The hero's bottom padding is the ground's height plus the gap, the arrow sits centered in its own flex slot, and an empty `::before` keeps the profile where it was, so the HP band up top doesn't lose its room.
+- **"Back to top" looks like the scroll-down arrow:** a dark circle with a thin green ring and the same line arrow. Dropped: the solid green disc with a text "↑", the only loud thing on the page.
+- **The cat is a pixel sprite, not the 🐈 emoji,** drawn in the HP hearts' pixel style and the accent color. It sits and wags, blinks, startles with a "!" and runs away (a two-frame gallop) instead of teleporting. Frames are ASCII grids in `script.js`.
+- **Left alone for 9 s, it falls asleep, and a sleeping cat doesn't run.** Petting it gives hearts, fills the empty last heart in the HP band (the one thing on the page that heals you is a cat) and, once per browser, a Steam-style achievement, "Kocia terapia". Tapping an awake cat on a phone shows "MISS". The ornament itself still doesn't move: the heart only fills.
+- **The README hints at the trick but doesn't spell it out,** same reason as the ranking.
+

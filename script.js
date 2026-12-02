@@ -142,21 +142,9 @@ document.addEventListener('DOMContentLoaded', () => {
     // =========================================================
     // 1. UCIEKAJĄCY KOT (Easter Egg)
     // =========================================================
-    const cat = document.getElementById('runaway-cat');
-    if (cat) {
-        const teleportCat = () => {
-            const x = Math.random() * (window.innerWidth - 100);
-            const y = Math.random() * (window.innerHeight - 100);
-
-            // bottom z CSS trzeba wyłączyć, inaczej kot rozciąga się na pół ekranu
-            cat.style.bottom = 'auto';
-            cat.style.left = `${x}px`;
-            cat.style.top = `${y}px`;
-        };
-
-        cat.addEventListener('mouseover', teleportCat);
-        cat.addEventListener('click', teleportCat);
-    }
+    // Pikselowy kot: siedzi, macha ogonem, mruga; ucieka biegiem przed kursorem,
+    // a zostawiony w spokoju zasypia. Śpiącego można pogłaskać (kod na dole pliku)
+    initRunawayCat();
 
     // =========================================================
     // 2. OBSŁUGA NAGŁÓWKA I PRZYCISKU "DO GÓRY"
@@ -405,4 +393,376 @@ function showNotification(text) {
         notification.style.transform = 'translateY(100px)';
         setTimeout(() => notification.remove(), 500);
     }, 3000);
+}
+
+// =========================================================
+// UCIEKAJĄCY KOT
+// =========================================================
+// Klatki w siatce pikseli: '#' to kot, 'e' to oczy, '.' to pusto. Kot patrzy w prawo,
+// w lewo obraca go CSS. Klatki są wyrównane do prawego dolnego rogu ramki 20x14.
+const CAT_FRAMES = {
+    sit1: [
+        '.........#....#.',
+        '.........##..##.',
+        '.........######.',
+        '.........#e##e#.',
+        '.........######.',
+        '..........####..',
+        '........######..',
+        '.......#######..',
+        '......########..',
+        '..#...########..',
+        '.#....########..',
+        '.#....#########.',
+        '..#...#########.',
+        '...############.',
+    ],
+    sit2: [
+        '.........#....#.',
+        '.........##..##.',
+        '.........######.',
+        '.........#e##e#.',
+        '.........######.',
+        '..........####..',
+        '........######..',
+        '.......#######..',
+        '......########..',
+        '......########..',
+        '......########..',
+        '##....#########.',
+        '..#...#########.',
+        '...############.',
+    ],
+    blink: [
+        '.........#....#.',
+        '.........##..##.',
+        '.........######.',
+        '.........######.',
+        '.........######.',
+        '..........####..',
+        '........######..',
+        '.......#######..',
+        '......########..',
+        '..#...########..',
+        '.#....########..',
+        '.#....#########.',
+        '..#...#########.',
+        '...############.',
+    ],
+    alert: [
+        '.##......#....#.',
+        '.##......##..##.',
+        '.##......######.',
+        '.##......#e##e#.',
+        '.##......######.',
+        '..##......####..',
+        '..##....######..',
+        '...##..#######..',
+        '....#.########..',
+        '....##########..',
+        '.....#########..',
+        '......#########.',
+        '......#########.',
+        '......#########.',
+    ],
+    run1: [
+        '..............#....#',
+        '#.............##..##',
+        '.#............######',
+        '..#...........#e##e#',
+        '...#################',
+        '....###############.',
+        '....##############..',
+        '....#############...',
+        '...##..........##...',
+        '..##............##..',
+        '.##..............##.',
+        '##................##',
+    ],
+    run2: [
+        '..............#....#',
+        '..............##..##',
+        '..............######',
+        '##............#e##e#',
+        '..##################',
+        '....###############.',
+        '....##############..',
+        '....#############...',
+        '.....##......##.....',
+        '......##....##......',
+        '.......##..##.......',
+        '........#..#........',
+    ],
+    sleep1: [
+        '.............#...#..',
+        '.......####..##.##..',
+        '.....########.#####.',
+        '....##########ee###.',
+        '...################.',
+        '#.#################.',
+        '#..################.',
+        '.##################.',
+    ],
+    sleep2: [
+        '.............#...#..',
+        '.............##.##..',
+        '......#######.#####.',
+        '....##########ee###.',
+        '...################.',
+        '#.#################.',
+        '#..################.',
+        '.##################.',
+    ],
+};
+const CAT_GRID = { w: 20, h: 14 };
+// to samo serce co w HUD-zie nad profilem
+const PIXEL_HEART = 'M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z';
+
+function catFramePaths(rows) {
+    const dx = CAT_GRID.w - rows[0].length;
+    const dy = CAT_GRID.h - rows.length;
+    const paths = { '#': '', e: '' };
+    rows.forEach((row, y) => {
+        for (let x = 0; x < row.length;) {
+            const c = row[x];
+            let n = 1;
+            while (row[x + n] === c) n++;
+            if (c in paths) paths[c] += `M${x + dx} ${y + dy}h${n}v1h-${n}z`;
+            x += n;
+        }
+    });
+    return { body: paths['#'], eyes: paths.e };
+}
+
+function initRunawayCat() {
+    const cat = document.getElementById('runaway-cat');
+    if (!cat) return;
+
+    const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const frames = {};
+    for (const [name, rows] of Object.entries(CAT_FRAMES)) frames[name] = catFramePaths(rows);
+
+    const NS = 'http://www.w3.org/2000/svg';
+    const sprite = document.createElementNS(NS, 'svg');
+    sprite.setAttribute('viewBox', `0 0 ${CAT_GRID.w} ${CAT_GRID.h}`);
+    sprite.setAttribute('shape-rendering', 'crispEdges');
+    sprite.classList.add('cat-sprite');
+    const body = document.createElementNS(NS, 'path');
+    const eyes = document.createElementNS(NS, 'path');
+    body.classList.add('cat-body');
+    eyes.classList.add('cat-eyes');
+    sprite.append(body, eyes);
+    cat.textContent = '';
+    cat.appendChild(sprite);
+
+    let current = '';
+    const show = (name) => {
+        if (name === current) return;
+        current = name;
+        body.setAttribute('d', frames[name].body);
+        eyes.setAttribute('d', frames[name].eyes);
+    };
+
+    const SLEEP_AFTER = 9000;   // tyle spokoju i kot zasypia
+    const SCARE_RADIUS = 110;   // tak blisko kursor może podejść do czuwającego kota
+    const SPEED = 1500;         // px/s w biegu
+
+    let state = 'idle';         // idle | alert | run | sleep | pet
+    let x = 0, y = 0, facing = 1;
+    let pointer = null;
+    let tick = 0, blinkLeft = 0, timers = [];
+    let sleepTimer = 0;
+
+    const later = (fn, ms) => { const t = setTimeout(fn, ms); timers.push(t); return t; };
+    const clearTimers = () => { timers.forEach(clearTimeout); timers = []; };
+    const size = () => ({ w: cat.offsetWidth, h: cat.offsetHeight });
+
+    const place = (nx, ny, ms = 0) => {
+        x = nx; y = ny;
+        cat.style.transitionDuration = ms + 'ms';
+        cat.style.transform = `translate(${Math.round(x)}px, ${Math.round(y)}px)`;
+    };
+    const face = (dir) => {
+        facing = dir;
+        cat.classList.toggle('left', dir < 0);
+    };
+    const bounds = () => {
+        const { w, h } = size();
+        return { minX: 12, maxX: window.innerWidth - w - 12, minY: 100, maxY: window.innerHeight - h - 16 };
+    };
+    const clampIn = () => {
+        const b = bounds();
+        place(Math.min(Math.max(x, b.minX), b.maxX), Math.min(Math.max(y, b.minY), b.maxY));
+    };
+
+    // efekt nad kotem: "!", "z", serduszko albo "MISS"; znika sam po animacji
+    const fx = (cls, content, ox, oy) => {
+        const el = document.createElement('div');
+        el.className = 'cat-fx ' + cls;
+        el.setAttribute('aria-hidden', 'true');
+        if (typeof content === 'string') el.textContent = content; else el.appendChild(content);
+        el.style.left = ox + 'px';
+        el.style.top = oy + 'px';
+        document.body.appendChild(el);
+        el.addEventListener('animationend', () => el.remove());
+        if (still) setTimeout(() => el.remove(), 1200);
+        return el;
+    };
+    const head = () => {
+        const { w } = size();
+        return { hx: x + (facing > 0 ? w * 0.6 : w * 0.4), hy: y };
+    };
+
+    // jeden zegar na wszystkie animacje klatek
+    const animate = () => {
+        tick++;
+        if (still) return;
+        if (state === 'run') show(tick % 2 ? 'run1' : 'run2');
+        else if (state === 'idle') {
+            if (blinkLeft > 0) blinkLeft--;
+            else if (Math.random() < 0.012) blinkLeft = 2;
+            show(blinkLeft ? 'blink' : (Math.floor(tick / 9) % 2 ? 'sit2' : 'sit1'));
+        }
+        else if (state === 'sleep' && tick % 12 === 0) {
+            show(tick % 24 ? 'sleep1' : 'sleep2');
+            const { hx, hy } = head();
+            fx('cat-z', 'z', hx + facing * 10, hy - 4);
+        }
+    };
+    setInterval(animate, 90);
+
+    const scheduleSleep = () => {
+        clearTimeout(sleepTimer);
+        sleepTimer = setTimeout(fallAsleep, SLEEP_AFTER);
+    };
+    const toIdle = () => {
+        state = 'idle';
+        cat.classList.remove('sleeping');
+        cat.title = 'Złap mnie, jeśli potrafisz';
+        show('sit1');
+        scheduleSleep();
+        if (pointer && near(pointer)) later(() => flee(pointer), 120);
+    };
+    const fallAsleep = () => {
+        if (state !== 'idle') return;
+        state = 'sleep';
+        cat.classList.add('sleeping');
+        cat.title = 'Śpi. Można pogłaskać';
+        show('sleep1');
+    };
+
+    const near = (p) => {
+        const { w, h } = size();
+        return Math.hypot(p.x - (x + w / 2), p.y - (y + h / 2)) < SCARE_RADIUS;
+    };
+
+    // ucieczka: "!" i podskok, potem bieg w miejsce daleko od kursora
+    const flee = (from) => {
+        if (state === 'run' || state === 'alert' || state === 'pet') return;
+        clearTimers();
+        clearTimeout(sleepTimer);
+        state = 'alert';
+        cat.classList.remove('sleeping');
+        show('alert');
+        const { hx, hy } = head();
+        fx('cat-alert', '!', hx, hy - 6);
+
+        later(() => {
+            const b = bounds();
+            const { w, h } = size();
+            const picks = [];
+            for (let i = 0; i < 10; i++) {
+                const tx = b.minX + Math.random() * (b.maxX - b.minX);
+                const ty = b.minY + Math.random() * (b.maxY - b.minY);
+                // róg ze strzałką "do góry" omijamy
+                if (tx + w > window.innerWidth - 110 && ty + h > window.innerHeight - 110) continue;
+                picks.push({ tx, ty, d: Math.hypot(tx + w / 2 - from.x, ty + h / 2 - from.y) });
+            }
+            picks.sort((a, c) => c.d - a.d);
+            const t = picks[Math.floor(Math.random() * Math.min(3, picks.length))] || { tx: b.minX, ty: b.maxY };
+            const dist = Math.hypot(t.tx - x, t.ty - y);
+            const ms = still ? 0 : Math.min(900, Math.max(260, (dist / SPEED) * 1000));
+            face(t.tx >= x ? 1 : -1);
+            state = 'run';
+            show('run1');
+            place(t.tx, t.ty, ms);
+            later(toIdle, ms + 30);
+        }, still ? 0 : 200);
+    };
+
+    // głaskanie śpiącego kota: serduszka, ostatnie serce w HUD-zie się napełnia, osiągnięcie
+    const pet = () => {
+        clearTimers();
+        clearTimeout(sleepTimer);
+        state = 'pet';
+        cat.classList.remove('sleeping');
+        show('blink');
+        const { hx, hy } = head();
+        [0, 260, 520].forEach((delay, i) => later(() => {
+            const svg = document.createElementNS(NS, 'svg');
+            svg.setAttribute('viewBox', '0 0 7 6');
+            svg.setAttribute('shape-rendering', 'crispEdges');
+            const p = document.createElementNS(NS, 'path');
+            p.setAttribute('d', PIXEL_HEART);
+            svg.appendChild(p);
+            fx('cat-heart', svg, hx + (i - 1) * 12, hy - 2);
+        }, delay));
+        document.querySelector('.hp-last')?.classList.add('healed');
+        unlockAchievement();
+        later(toIdle, 2600);
+    };
+
+    const missOrPet = (e) => {
+        e.preventDefault();
+        if (state === 'sleep') return pet();
+        if (state === 'idle') {
+            const { w } = size();
+            fx('cat-miss', 'MISS', x + w / 2, y - 4);
+            flee({ x: e.clientX, y: e.clientY });
+        }
+    };
+
+    cat.addEventListener('click', missOrPet);
+    window.addEventListener('pointermove', (e) => {
+        if (e.pointerType !== 'mouse') return;
+        pointer = { x: e.clientX, y: e.clientY };
+        if (state === 'idle' && near(pointer)) flee(pointer);
+    }, { passive: true });
+    document.addEventListener('mouseleave', () => { pointer = null; });
+    window.addEventListener('resize', clampIn);
+
+    // start w lewym dolnym rogu, jak dawniej
+    show('sit1');
+    const { h } = size();
+    place(30, window.innerHeight - h - 30);
+    cat.title = 'Złap mnie, jeśli potrafisz';
+    scheduleSleep();
+}
+
+function unlockAchievement() {
+    const KEY = 'top10gier:kocia-terapia';
+    try {
+        if (localStorage.getItem(KEY)) return;
+        localStorage.setItem(KEY, '1');
+    } catch (e) { /* bez localStorage osiągnięcie pokaże się przy każdej wizycie */ }
+
+    const toast = document.createElement('div');
+    toast.className = 'achievement';
+    toast.setAttribute('role', 'status');
+    toast.innerHTML = `
+        <svg class="achievement-icon" viewBox="0 0 7 6" shape-rendering="crispEdges" aria-hidden="true">
+            <path d="${PIXEL_HEART}"/>
+        </svg>
+        <div class="achievement-text">
+            <span class="achievement-kicker">Osiągnięcie odblokowane</span>
+            <strong>Kocia terapia</strong>
+            <span>Pogłaskano śpiącego kota. +1 HP</span>
+            <span class="achievement-rare">Ma je 0,3% graczy</span>
+        </div>`;
+    document.body.appendChild(toast);
+    requestAnimationFrame(() => requestAnimationFrame(() => toast.classList.add('show')));
+    setTimeout(() => {
+        toast.classList.remove('show');
+        setTimeout(() => toast.remove(), 600);
+    }, 5200);
 }

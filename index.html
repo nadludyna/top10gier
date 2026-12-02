@@ -75,7 +75,7 @@
             <g stroke-width="1" stroke-opacity=".46" stroke-linejoin="miter">
               <path transform="translate(8 10) scale(2.4)" vector-effect="non-scaling-stroke" fill="currentColor" fill-opacity=".32" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/>
               <path transform="translate(29 10) scale(2.4)" vector-effect="non-scaling-stroke" fill="currentColor" fill-opacity=".32" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/>
-              <path transform="translate(50 10) scale(2.4)" vector-effect="non-scaling-stroke" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/>
+              <path class="hp-last" transform="translate(50 10) scale(2.4)" vector-effect="non-scaling-stroke" d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z"/>
             </g>
             <path d="M8 32h59" stroke-opacity=".16" stroke-width="1.3"/>
             <g fill="currentColor" stroke="none">
@@ -172,28 +172,30 @@
           <div class="loadout-row" id="loadout-row"></div>
           <div class="loadout-status" id="loadout-status" aria-live="polite"></div>
         </div>
-        <button
-          class="scroll-down"
-          aria-label="Przewiń w dół"
-          title="Przewiń w dół"
-        >
-          <svg
-            viewBox="0 0 24 24"
-            width="28"
-            height="28"
-            fill="none"
-            xmlns="http://www.w3.org/2000/svg"
-            aria-hidden="true"
+        <div class="scroll-slot">
+          <button
+            class="scroll-down"
+            aria-label="Przewiń w dół"
+            title="Przewiń w dół"
           >
-            <path
-              d="M12 5v11M5 13l7 7 7-7"
-              stroke="currentColor"
-              stroke-width="1.8"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            />
-          </svg>
-        </button>
+            <svg
+              viewBox="0 0 24 24"
+              width="28"
+              height="28"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              aria-hidden="true"
+            >
+              <path
+                d="M12 5v11M5 13l7 7 7-7"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+        </div>
       </section>
       </div>
 
@@ -384,9 +386,13 @@
       <p>&copy; 2026 Projekt zaliczeniowy. Autor: nadludyna</p>
     </footer>
 
-    <button id="back-to-top" title="Do góry">↑</button>
+    <button id="back-to-top" title="Do góry" aria-label="Do góry">
+      <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M12 19V8M5 11l7-7 7 7" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </button>
 
-    <div id="runaway-cat" title="Złap mnie, jeśli potrafisz" aria-hidden="true">🐈</div>
+    <div id="runaway-cat" title="Złap mnie, jeśli potrafisz" aria-hidden="true"></div>
 
     <div class="game-modal" id="game-modal" aria-hidden="true">
       <article
