@@ -11,3 +11,6 @@ The page is finished and kept as it is: changes are small fixes.
 - **A bug fails first.** A headless-browser check that shows it, then the fix, then the same check
   passing.
 - **No excuse comments.** A comment says why, never excuses a workaround.
+- **Shared kit.** The README layout, repo settings, topics, description and social preview
+  follow the profile repo, [nadludyna/nadludyna](https://github.com/nadludyna/nadludyna); read its `AGENTS.md` before
+  changing any of them.
