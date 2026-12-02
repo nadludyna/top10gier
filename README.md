@@ -29,7 +29,7 @@ A one-page site I made for the Web Technologies course (*Technologie Webowe*) at
 
 1. Open [the site](https://nadludyna.github.io/top10gier/) and watch the library load.
 2. Click any cover or card for its review.
-3. Try to catch the cat in the corner.
+3. Try to catch the cat in the corner. Or stop trying for a while.
 
 ---
 
@@ -39,7 +39,7 @@ A one-page site I made for the Web Technologies course (*Technologie Webowe*) at
 - **Three tiers**, emerald, diamond and gold. A card opens a preview in its tier's color: a review (a bit less serious than it should be), pros, cons, a one-line verdict and a Steam link.
 - **A newsletter** that thanks you and sends nothing. There's no backend, it's a course project.
 - **A thin line-art ornament** with gamer humor on the dark side: an HP bar with the last heart empty, bats and a moon up top; along the ground, a skeleton that waited too long with a gamepad in its hands, a blade of grass kept under glass in a museum, a mimic and a grave that says GG.
-- **A runaway cat** in the corner. It jumps somewhere else the moment your cursor touches it.
+- **A runaway pixel cat** in the corner. It wags its tail, blinks and bolts the moment your cursor gets close. Cats don't like being chased; they like being left alone.
 
 ---
 

@@ -125,15 +125,21 @@ body {
 
 .steam-hero {
     flex: 1;
-    display: flex; flex-direction: column; align-items: center; gap: 20px;
+    /* --gap: odstęp między blokami; --ground: wysokość ziemi z rysunkami (patrz .orn-ground).
+       Dolny padding = ziemia + odstęp, więc strzałka wisi dokładnie w połowie między napisem a ziemią */
+    --gap: 20px; --ground: 50px;
+    display: flex; flex-direction: column; align-items: center; gap: var(--gap);
     background: linear-gradient(180deg, rgba(20,20,20,0.8) 0%, rgba(0,0,0,0) 100%);
-    padding: 30px 20px 24px;
+    padding: 30px 20px calc(var(--ground) + var(--gap));
     border-top: 1px solid #333; border-bottom: 1px solid #333;
     position: relative; text-align: center; box-sizing: border-box;
 }
 
-/* Wolne miejsce dzieli się po równo: treść na środku, strzałka na samym dole */
-.hero-content { display: flex; align-items: center; gap: 30px; margin-top: auto; }
+/* Wolne miejsce dzieli się po równo: połowa nad treścią (::before), połowa na strzałkę,
+   która wisi pośrodku swojego miejsca. ::before to element flex, więc zjada jeden --gap */
+.steam-hero::before { content: ""; flex: 1; margin-bottom: calc(-1 * var(--gap)); }
+.scroll-slot { flex: 1; display: flex; align-items: center; }
+.hero-content { display: flex; align-items: center; gap: 30px; }
 .steam-avatar { width: 140px; height: 140px; border-radius: 50%; border: 3px solid var(--accent); box-shadow: 0 0 30px rgba(0, 255, 136, 0.2); object-fit: cover; }
 .steam-info h2 { margin: 0; font-size: 2.5rem; text-transform: uppercase; line-height: 1.1; letter-spacing: 2px; }
 .steam-info p { color: var(--text-muted); margin: 10px 0 0 0; font-size: 1.1rem; }
@@ -190,7 +196,6 @@ body {
 /* Przycisk Scroll-down */
 .scroll-down {
     flex-shrink: 0;
-    margin-top: auto;
     width: 52px;
     height: 52px;
     border-radius: 50%;
@@ -228,7 +233,7 @@ body {
     .loadout-thumb { width: 40px; }
     .loadout { gap: 8px; }
     .intro-section { margin-bottom: 10px; }
-    .steam-hero { padding: 20px 20px 18px; gap: 14px; }
+    .steam-hero { padding-top: 20px; --gap: 14px; }
     .steam-avatar { width: 110px; height: 110px; }
     .steam-info h2 { font-size: 2.1rem; }
     .hero-description { padding: 14px 24px; font-size: 1.1rem; line-height: 1.5; }
@@ -239,7 +244,7 @@ body {
     .typing-text { font-size: 0.95rem; letter-spacing: 1px; }
     .cursor { height: 1rem; }
     .intro-section { margin-bottom: 10px; }
-    .steam-hero { padding: 16px 12px 14px; gap: 12px; }
+    .steam-hero { padding-top: 16px; padding-inline: 12px; --gap: 12px; --ground: 40px; }
     .hero-content { gap: 10px; }
     .steam-avatar { width: 96px; height: 96px; }
     .steam-info h2 { font-size: 1.8rem; }
@@ -254,7 +259,7 @@ body {
     .steam-info h2 { font-size: 1.5rem; }
     .steam-info p { font-size: 0.85rem; }
     .hero-description { font-size: 0.92rem; padding: 10px 14px; line-height: 1.35; }
-    .steam-hero { gap: 8px; }
+    .steam-hero { --gap: 8px; }
     .loadout { gap: 5px; }
     .loadout-thumb { width: 22px; border-width: 1px; border-radius: 3px; }
     .loadout-status { font-size: 0.72rem; letter-spacing: 1px; }
@@ -571,22 +576,103 @@ footer p { text-align: center; font-size: 1.1rem; }
 .newsletter-btn { padding: 10px 20px; background: var(--accent); color: #000; border: none; border-radius: 0 4px 4px 0; font-weight: bold; cursor: pointer; text-transform: uppercase; box-sizing: border-box; transition: 0.3s; }
 .newsletter-btn:hover { background: #fff; box-shadow: 0 0 15px #fff; }
 
-#back-to-top { 
-    position: fixed; bottom: 30px; right: 30px; width: 50px; height: 50px; 
-    background: var(--accent); color: #000; border: none; border-radius: 50%; 
-    font-size: 24px; cursor: pointer; z-index: 2000; opacity: 0; visibility: hidden; 
-    transition: all 0.3s ease; box-shadow: 0 0 15px rgba(0, 255, 136, 0.5); 
-    display: flex; align-items: center; justify-content: center; font-weight: bold; 
+/* "Do góry" w tej samej manierze co strzałka w dół: ciemne kółko, cienka zielona obwódka.
+   Wisi nad okładkami, więc tło jest prawie nieprzezroczyste */
+#back-to-top {
+    position: fixed; bottom: 30px; right: 30px; width: 52px; height: 52px; padding: 0;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 50%; color: var(--accent); cursor: pointer; z-index: 2000;
+    background: linear-gradient(180deg, rgba(0,255,136,0.08), rgba(0,255,136,0.04)), rgba(13,13,13,0.88);
+    border: 1px solid rgba(0, 255, 136, 0.5);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), 0 0 18px rgba(0, 255, 136, 0.08);
+    backdrop-filter: blur(4px);
+    opacity: 0; visibility: hidden; transform: translateY(12px);
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease, box-shadow 0.18s ease, border-color 0.18s ease;
 }
+#back-to-top svg { width: 22px; height: 22px; display: block; }
 #back-to-top.show { opacity: 1; visibility: visible; transform: translateY(0); }
-#back-to-top:hover { transform: scale(1.1); box-shadow: 0 0 30px var(--accent); }
-
-#runaway-cat { 
-    position: fixed; bottom: 30px; left: 30px; font-size: 30px; cursor: pointer; 
-    z-index: 2000; transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275); 
-    user-select: none; filter: drop-shadow(0 0 10px var(--accent)); outline: none;
+#back-to-top.show:hover, #back-to-top.show:focus-visible {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(0, 255, 136, 0.25);
 }
-#runaway-cat:active { transform: scale(0.8); }
+@media (max-width: 600px) {
+    #back-to-top { width: 44px; height: 44px; bottom: 20px; right: 20px; }
+}
+
+/* Pikselowy kot (klatki rysuje script.js). Pozycję i bieg robi transform, kierunek: klasa .left */
+#runaway-cat {
+    position: fixed; left: 0; top: 0; z-index: 2000;
+    width: 60px; height: 42px;
+    color: var(--accent); cursor: pointer; user-select: none;
+    filter: drop-shadow(0 0 5px rgba(0, 255, 136, 0.55));
+    transition-property: transform; transition-timing-function: cubic-bezier(0.3, 0.6, 0.4, 1);
+}
+#runaway-cat .cat-sprite { display: block; width: 100%; height: 100%; overflow: visible; }
+#runaway-cat.left .cat-sprite { transform: scaleX(-1); }
+#runaway-cat .cat-body { fill: currentColor; }
+#runaway-cat .cat-eyes { fill: var(--bg-color); }
+#runaway-cat.sleeping { cursor: grab; filter: drop-shadow(0 0 3px rgba(0, 255, 136, 0.35)); }
+@media (max-width: 600px) { #runaway-cat { width: 50px; height: 35px; } }
+
+/* "!", "z", serduszka i "MISS" nad kotem */
+.cat-fx {
+    position: fixed; z-index: 2001; pointer-events: none;
+    color: var(--accent); font-family: 'Courier New', monospace; font-weight: bold;
+    text-shadow: 0 0 8px rgba(0, 255, 136, 0.6);
+    transform: translate(-50%, -100%);
+}
+.cat-alert { font-size: 26px; animation: cat-alert 0.7s ease-out forwards; }
+.cat-z     { font-size: 13px; opacity: 0; animation: cat-z 2.2s ease-out forwards; }
+.cat-miss  { font-size: 15px; letter-spacing: 2px; animation: cat-rise 0.9s ease-out forwards; }
+.cat-heart { width: 16px; animation: cat-heart 1.5s ease-out forwards; }
+.cat-heart svg { display: block; width: 100%; fill: currentColor; filter: drop-shadow(0 0 4px rgba(0, 255, 136, 0.7)); }
+@keyframes cat-alert {
+    0%   { transform: translate(-50%, -60%) scale(0.4); opacity: 0; }
+    25%  { transform: translate(-50%, -110%) scale(1.15); opacity: 1; }
+    70%  { opacity: 1; }
+    100% { transform: translate(-50%, -120%); opacity: 0; }
+}
+@keyframes cat-z {
+    0%   { transform: translate(-50%, -100%); opacity: 0; }
+    20%  { opacity: 0.9; }
+    100% { transform: translate(calc(-50% + 14px), -360%) scale(1.5); opacity: 0; }
+}
+@keyframes cat-rise {
+    0%   { transform: translate(-50%, -100%); opacity: 1; }
+    100% { transform: translate(-50%, -260%); opacity: 0; }
+}
+@keyframes cat-heart {
+    0%   { transform: translate(-50%, -100%) scale(0.5); opacity: 0; }
+    20%  { transform: translate(-50%, -150%) scale(1); opacity: 1; }
+    100% { transform: translate(-50%, -420%); opacity: 0; }
+}
+
+/* Ostatnie serce w HUD-zie (puste) napełnia się, gdy pogłaszczesz kota */
+.orn-top .hp-last { fill: currentColor; fill-opacity: 0; transition: fill-opacity 1.2s ease; }
+.orn-top .hp-last.healed { fill-opacity: 0.32; }
+
+/* Osiągnięcie w stylu Steama, w prawym dolnym rogu nad strzałką "do góry" */
+.achievement {
+    position: fixed; right: 30px; bottom: 100px; z-index: 10000;
+    display: flex; align-items: center; gap: 14px;
+    width: 300px; box-sizing: border-box; padding: 12px 16px 12px 12px;
+    background: linear-gradient(135deg, #181818, #0f0f0f);
+    border: 1px solid rgba(0, 255, 136, 0.35); border-left: 4px solid var(--accent); border-radius: 4px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6), 0 0 20px rgba(0, 255, 136, 0.1);
+    transform: translateX(calc(100% + 40px)); transition: transform 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.1);
+}
+.achievement.show { transform: none; }
+.achievement-icon {
+    flex: none; width: 48px; height: 48px; box-sizing: border-box; padding: 10px 9px;
+    background: #0a0a0a; border: 1px solid rgba(0, 255, 136, 0.4); border-radius: 3px;
+    fill: var(--accent); filter: drop-shadow(0 0 6px rgba(0, 255, 136, 0.5));
+}
+.achievement-text { display: flex; flex-direction: column; line-height: 1.2; color: #bbb; font-size: 0.95rem; }
+.achievement-text strong { color: #fff; font-size: 1.15rem; letter-spacing: 0.5px; }
+.achievement-kicker { color: var(--accent); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 2px; }
+.achievement-rare { color: var(--text-muted); font-size: 0.8rem; margin-top: 3px; }
+@media (max-width: 600px) { .achievement { right: 12px; left: 12px; width: auto; bottom: 80px; } }
 
 /* =========================================================
    8. RESPANSYWNOŚĆ (RWD - Mobile & Tablet)
